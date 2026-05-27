@@ -1,0 +1,36 @@
+.slot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px;
+}
+
+.slot {
+  width: calc(25% - 4.5px);
+  padding: 10px 0;
+  text-align: center;
+  border-radius: 6px;
+  font-size: 12px;
+  transition: all 0.15s;
+}
+
+.slot.free {
+  background: var(--slot-free);
+  color: var(--slot-free-text);
+}
+
+.slot.booked {
+  background: var(--slot-booked);
+  color: var(--slot-booked-text);
+  opacity: 0.7;
+}
+
+.slot.selected {
+  background: var(--slot-selected);
+  color: var(--slot-selected-text);
+  transform: scale(1.05);
+}
+
+.slot-time {
+  pointer-events: none;
+}

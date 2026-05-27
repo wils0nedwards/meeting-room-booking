@@ -1,0 +1,11 @@
+<view class="slot-grid">
+  <view
+    wx:for="{{timeLabels}}"
+    wx:key="index"
+    class="slot {{slotStatus[index]}}"
+    data-index="{{index}}"
+    bindtap="onSlotTap"
+  >
+    <text class="slot-time">{{item}}</text>
+  </view>
+</view>
