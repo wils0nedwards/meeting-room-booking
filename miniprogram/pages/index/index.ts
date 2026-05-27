@@ -1,53 +1,48 @@
-// index.ts
-// 获取应用实例
-const app = getApp<IAppOption>()
-const defaultAvatarUrl = 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'
+import { getRooms, getBookings } from '../../utils/cloud'
+import { dateToStr, TOTAL_SLOTS } from '../../utils/slot'
 
 Component({
   data: {
-    motto: 'Hello World',
-    userInfo: {
-      avatarUrl: defaultAvatarUrl,
-      nickName: '',
+    rooms: [] as any[],
+    roomFreeCounts: {} as Record<string, number>,
+    loading: true,
+    today: dateToStr(new Date()),
+  },
+  lifetimes: {
+    attached() {
+      this.loadData()
     },
-    hasUserInfo: false,
-    canIUseGetUserProfile: wx.canIUse('getUserProfile'),
-    canIUseNicknameComp: wx.canIUse('input.type.nickname'),
+  },
+  pageLifetimes: {
+    show() {
+      this.loadData()
+    },
   },
   methods: {
-    // 事件处理函数
-    bindViewTap() {
+    async loadData() {
+      this.setData({ loading: true })
+      try {
+        const today = dateToStr(new Date())
+        const rooms = await getRooms()
+        const freeCounts: Record<string, number> = {}
+
+        await Promise.all(rooms.map(async (room) => {
+          const bookings = await getBookings(room._id, today)
+          const bookedSlots = bookings.reduce((sum, b) => sum + b.slotCount, 0)
+          freeCounts[room._id] = TOTAL_SLOTS - bookedSlots
+        }))
+
+        this.setData({ rooms, roomFreeCounts: freeCounts, today, loading: false })
+      } catch (e) {
+        console.error(e)
+        wx.showToast({ title: '加载失败', icon: 'none' })
+        this.setData({ loading: false })
+      }
+    },
+    onRoomTap(e: any) {
+      const room = e.detail.room
       wx.navigateTo({
-        url: '../logs/logs',
-      })
-    },
-    onChooseAvatar(e: any) {
-      const { avatarUrl } = e.detail
-      const { nickName } = this.data.userInfo
-      this.setData({
-        "userInfo.avatarUrl": avatarUrl,
-        hasUserInfo: nickName && avatarUrl && avatarUrl !== defaultAvatarUrl,
-      })
-    },
-    onInputChange(e: any) {
-      const nickName = e.detail.value
-      const { avatarUrl } = this.data.userInfo
-      this.setData({
-        "userInfo.nickName": nickName,
-        hasUserInfo: nickName && avatarUrl && avatarUrl !== defaultAvatarUrl,
-      })
-    },
-    getUserProfile() {
-      // 推荐使用wx.getUserProfile获取用户信息，开发者每次通过该接口获取用户个人信息均需用户确认，开发者妥善保管用户快速填写的头像昵称，避免重复弹窗
-      wx.getUserProfile({
-        desc: '展示用户信息', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-        success: (res) => {
-          console.log(res)
-          this.setData({
-            userInfo: res.userInfo,
-            hasUserInfo: true
-          })
-        }
+        url: `/pages/room-detail/room-detail?roomId=${room._id}&roomName=${encodeURIComponent(room.name)}&roomCapacity=${room.capacity}&roomFloor=${encodeURIComponent(room.floor || '')}`,
       })
     },
   },
