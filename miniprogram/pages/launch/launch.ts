@@ -17,7 +17,6 @@ Component({
       const cached = wx.getStorageSync('userInfo')
       if (cached && cached.name && cached.phone) {
         this.setData({ name: cached.name, phone: cached.phone, hasUserInfo: true })
-        // 自动跳转
         setTimeout(() => this.enterApp(), 1000)
       }
     },
@@ -66,9 +65,10 @@ Component({
         } else {
           wx.showToast({ title: res.message || '操作失败', icon: 'none' })
         }
-      } catch (e) {
+      } catch (e: any) {
         console.error(e)
-        wx.showToast({ title: '网络错误，请重试', icon: 'none' })
+        const msg = e.errMsg || e.message || JSON.stringify(e)
+        wx.showToast({ title: msg, icon: 'none', duration: 3000 })
       } finally {
         this.setData({ loading: false })
       }

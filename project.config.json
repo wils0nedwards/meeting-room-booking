@@ -48,5 +48,6 @@
     "include": []
   },
   "appid": "wx2ca26d333b62afb2",
-  "cloudfunctionRoot": "cloudfunctions/"
+  "cloudfunctionRoot": "cloudfunctions/",
+  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/"
 }
