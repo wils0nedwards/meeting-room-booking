@@ -1,0 +1,42 @@
+<navigation-bar title="{{roomName}}" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="page" scroll-y type="list">
+  <view class="room-info-bar">
+    <text class="room-name">{{roomName}}</text>
+    <text class="room-tag">容纳 {{roomCapacity}} 人</text>
+    <text wx:if="{{roomFloor}}" class="room-tag">{{roomFloor}}</text>
+  </view>
+
+  <view class="date-bar">
+    <view class="date-arrow" bindtap="onPrevDay">‹</view>
+    <text class="date-display">{{dateDisplay}}</text>
+    <view class="date-arrow" bindtap="onNextDay">›</view>
+  </view>
+
+  <view class="legend">
+    <view class="legend-item"><view class="dot free"></view><text>空闲</text></view>
+    <view class="legend-item"><view class="dot booked"></view><text>已预约</text></view>
+    <view class="legend-item"><view class="dot selected"></view><text>已选择</text></view>
+  </view>
+
+  <slot-grid slotStatus="{{slotStatus}}" bind:slottap="onSlotTap" />
+
+  <view class="booking-list" wx:if="{{bookings.length > 0}}">
+    <view class="list-title">当日预约</view>
+    <view wx:for="{{bookings}}" wx:key="_id" class="booking-item">
+      <view class="b-topic">{{item.topic}}</view>
+      <view class="b-time">{{item.timeRange}}</view>
+    </view>
+  </view>
+</scroll-view>
+
+<view class="submit-bar" wx:if="{{selectedSlots.length > 0}}">
+  <text class="count">已选 {{selectedSlots.length}} 个时段</text>
+  <button class="submit-btn" bindtap="onSubmit" loading="{{submitting}}">提交预约</button>
+</view>
+
+<booking-form
+  visible="{{showForm}}"
+  selectedSlots="{{selectedSlots}}"
+  bind:cancel="onCancelForm"
+  bind:confirm="onConfirmBooking"
+/>

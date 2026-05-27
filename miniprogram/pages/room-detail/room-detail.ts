@@ -1,0 +1,133 @@
+import { getBookings, callFunction } from '../../utils/cloud'
+import {
+  dateToStr,
+  formatDateChinese,
+  buildSlotStatus,
+  slotsToTimeRange,
+  TOTAL_SLOTS,
+} from '../../utils/slot'
+
+interface BookingItem {
+  _id: string
+  topic: string
+  startSlot: number
+  slotCount: number
+  timeRange: string
+}
+
+Component({
+  data: {
+    roomId: '',
+    roomName: '',
+    dateStr: dateToStr(new Date()),
+    dateDisplay: formatDateChinese(dateToStr(new Date())),
+    slotStatus: new Array(TOTAL_SLOTS).fill('free') as string[],
+    selectedSlots: [] as number[],
+    bookings: [] as BookingItem[],
+    showForm: false,
+    submitting: false,
+    roomCapacity: 0,
+    roomFloor: '',
+  },
+  lifetimes: {
+    attached() {
+      const pages = getCurrentPages()
+      const current = pages[pages.length - 1] as any
+      const { roomId, roomName, roomCapacity, roomFloor } = current.options
+      this.setData({
+        roomId,
+        roomName: decodeURIComponent(roomName || ''),
+        roomCapacity: parseInt(roomCapacity) || 0,
+        roomFloor: decodeURIComponent(roomFloor || ''),
+      })
+      this.loadBookings()
+    },
+  },
+  methods: {
+    async loadBookings() {
+      const raw = await getBookings(this.data.roomId, this.data.dateStr)
+      const bookings: BookingItem[] = raw.map(b => ({
+        ...b,
+        timeRange: slotsToTimeRange(b.startSlot, b.slotCount),
+      }))
+      this.setData({ bookings })
+      this.refreshSlots()
+    },
+
+    refreshSlots() {
+      const slotStatus = buildSlotStatus(
+        this.data.bookings.map(b => ({ startSlot: b.startSlot, slotCount: b.slotCount })),
+        this.data.selectedSlots,
+      )
+      this.setData({ slotStatus })
+    },
+
+    onSlotTap(e: any) {
+      const idx: number = e.detail.index
+      const selected = [...this.data.selectedSlots]
+      const pos = selected.indexOf(idx)
+      if (pos >= 0) {
+        selected.splice(pos, 1)
+      } else {
+        selected.push(idx)
+      }
+      this.setData({ selectedSlots: selected })
+      this.refreshSlots()
+    },
+
+    onPrevDay() {
+      const d = new Date(this.data.dateStr)
+      d.setDate(d.getDate() - 1)
+      const newDate = dateToStr(d)
+      this.setData({ dateStr: newDate, dateDisplay: formatDateChinese(newDate), selectedSlots: [] })
+      this.loadBookings()
+    },
+
+    onNextDay() {
+      const d = new Date(this.data.dateStr)
+      d.setDate(d.getDate() + 1)
+      const newDate = dateToStr(d)
+      this.setData({ dateStr: newDate, dateDisplay: formatDateChinese(newDate), selectedSlots: [] })
+      this.loadBookings()
+    },
+
+    onSubmit() {
+      if (this.data.selectedSlots.length === 0) {
+        wx.showToast({ title: '请选择时段', icon: 'none' })
+        return
+      }
+      this.setData({ showForm: true })
+    },
+
+    onCancelForm() {
+      this.setData({ showForm: false })
+    },
+
+    async onConfirmBooking(e: any) {
+      const { topic } = e.detail
+      const sorted = [...this.data.selectedSlots].sort((a, b) => a - b)
+      const startSlot = sorted[0]
+      const slotCount = sorted[sorted.length - 1] - sorted[0] + 1
+
+      this.setData({ submitting: true })
+
+      const res = await callFunction<{ success: boolean; message?: string }>('createBooking', {
+        roomId: this.data.roomId,
+        date: this.data.dateStr,
+        startSlot,
+        slotCount,
+        topic,
+      })
+
+      this.setData({ submitting: false })
+
+      if (res.success) {
+        wx.showToast({ title: '预约成功', icon: 'success' })
+        this.setData({ showForm: false, selectedSlots: [] })
+        this.loadBookings()
+      } else {
+        wx.showToast({ title: res.message || '预约失败', icon: 'none' })
+      }
+    },
+  },
+})

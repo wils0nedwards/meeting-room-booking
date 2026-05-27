@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "navigation-bar": "/components/navigation-bar/navigation-bar",
+    "slot-grid": "/components/slot-grid/slot-grid",
+    "booking-form": "/components/booking-form/booking-form"
+  }
+}

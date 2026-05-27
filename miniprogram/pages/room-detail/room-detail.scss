@@ -1,0 +1,136 @@
+.page {
+  flex: 1;
+  background: #f5f5f5;
+  padding-bottom: 80px;
+}
+
+.room-info-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #fff;
+}
+
+.room-name {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.room-tag {
+  font-size: 12px;
+  color: #999;
+  background: #f5f5f5;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.date-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: #fff;
+  margin-top: 8px;
+  gap: 20px;
+}
+
+.date-display {
+  font-size: 16px;
+  font-weight: 500;
+  min-width: 140px;
+  text-align: center;
+}
+
+.date-arrow {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--slot-selected);
+  border-radius: 50%;
+  background: #f0f7ff;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  padding: 8px 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #666;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.dot.free { background: var(--slot-free); }
+.dot.booked { background: var(--slot-booked); }
+.dot.selected { background: var(--slot-selected); }
+
+.booking-list {
+  padding: 12px 16px;
+}
+
+.list-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.booking-item {
+  padding: 10px 12px;
+  background: #fff;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.b-topic {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.b-time {
+  font-size: 12px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.submit-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #fff;
+  box-shadow: 0 -1px 4px rgba(0,0,0,0.06);
+  z-index: 100;
+}
+
+.count {
+  font-size: 14px;
+  color: var(--slot-selected);
+  font-weight: 500;
+}
+
+.submit-btn {
+  background: var(--slot-selected);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 24px;
+  font-size: 15px;
+  border: none;
+}
