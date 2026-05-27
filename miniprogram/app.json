@@ -1,10 +1,33 @@
 {
   "pages": [
-    "pages/index/index"
+    "pages/index/index",
+    "pages/room-detail/room-detail",
+    "pages/my-bookings/my-bookings",
+    "pages/admin/admin"
   ],
   "window": {
     "navigationBarTextStyle": "black",
     "navigationStyle": "custom"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#1677ff",
+    "backgroundColor": "#fff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "预约会议室"
+      },
+      {
+        "pagePath": "pages/my-bookings/my-bookings",
+        "text": "我的预约"
+      },
+      {
+        "pagePath": "pages/admin/admin",
+        "text": "管理"
+      }
+    ]
   },
   "style": "v2",
   "rendererOptions": {
