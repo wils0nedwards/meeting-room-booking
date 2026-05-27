@@ -1,0 +1,49 @@
+.room-card {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  margin: 8px 12px;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.room-info {
+  flex: 1;
+}
+
+.room-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.room-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  color: #999;
+}
+
+.room-status {
+  text-align: right;
+  margin-right: 8px;
+}
+
+.free-count {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--slot-free-text);
+  display: block;
+}
+
+.free-label {
+  font-size: 11px;
+  color: #999;
+}
+
+.arrow {
+  font-size: 20px;
+  color: #ccc;
+}

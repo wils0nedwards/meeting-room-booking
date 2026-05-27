@@ -1,0 +1,29 @@
+<view class="mask" wx:if="{{visible}}" bindtap="onCancel">
+  <view class="dialog" catchtap="">
+    <view class="dialog-header">
+      <text class="dialog-title">提交预约</text>
+      <text class="dialog-close" bindtap="onCancel">✕</text>
+    </view>
+    <view class="dialog-body">
+      <view class="time-info">
+        <text class="label">预约时段</text>
+        <text class="value">{{timeRange}}</text>
+      </view>
+      <view class="topic-input">
+        <text class="label">会议主题</text>
+        <input
+          class="input"
+          placeholder="请输入会议主题"
+          value="{{topic}}"
+          bindinput="onTopicInput"
+          maxlength="50"
+          focus="{{visible}}"
+        />
+      </view>
+    </view>
+    <view class="dialog-footer">
+      <button class="btn btn-cancel" bindtap="onCancel">取消</button>
+      <button class="btn btn-confirm" bindtap="onConfirm">确认预约</button>
+    </view>
+  </view>
+</view>
