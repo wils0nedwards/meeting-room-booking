@@ -2,6 +2,7 @@
 App<IAppOption>({
   globalData: {
     isAdmin: false,
+    userInfo: undefined,
   },
   onLaunch() {
     if (!wx.cloud) {
@@ -12,8 +13,11 @@ App<IAppOption>({
       env: 'cloud1-0goqir9bcddadb47',
       traceUser: true,
     })
+    const cached = wx.getStorageSync('userInfo')
+    if (cached) {
+      this.globalData.userInfo = cached
+    }
     // Best-effort admin check on launch; pages re-verify independently.
-    // {openid} is replaced server-side by WeChat cloud database.
     this.checkAdmin()
   },
   async checkAdmin() {

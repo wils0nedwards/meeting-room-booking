@@ -1,5 +1,6 @@
 {
   "pages": [
+    "pages/launch/launch",
     "pages/index/index",
     "pages/room-detail/room-detail",
     "pages/my-bookings/my-bookings",

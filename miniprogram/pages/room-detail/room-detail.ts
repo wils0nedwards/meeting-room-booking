@@ -117,6 +117,7 @@ Component({
         startSlot,
         slotCount,
         topic,
+        userName: getApp<IAppOption>().globalData.userInfo?.nickName || '',
       })
 
       this.setData({ submitting: false })

@@ -16,3 +16,4 @@ node_modules/
 # Superpowers
 .superpowers/
 docs/
+.claude/

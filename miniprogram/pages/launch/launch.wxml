@@ -1,0 +1,48 @@
+<view class="page">
+  <view class="card">
+    <view class="logo">🏢</view>
+    <view class="title">会议室预约</view>
+    <view class="slogan">高效 · 简洁 · 不撞车</view>
+
+    <!-- 未授权：设置头像和昵称 -->
+    <block wx:if="{{!hasUserInfo}}">
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image class="avatar" src="{{avatarUrl}}"></image>
+        <text class="avatar-hint">点击设置头像</text>
+      </button>
+      <view class="nickname-box">
+        <input
+          wx:if="{{canIUseNicknameComp}}"
+          type="nickname"
+          class="nickname-input"
+          placeholder="请输入昵称"
+          value="{{nickName}}"
+          bindinput="onInputNickname"
+        />
+        <input
+          wx:else
+          class="nickname-input"
+          placeholder="请输入昵称"
+          value="{{nickName}}"
+          bindinput="onInputNickname"
+          maxlength="20"
+        />
+      </view>
+    </block>
+
+    <!-- 已授权：欢迎回来 -->
+    <block wx:else>
+      <image class="avatar-large" src="{{avatarUrl}}"></image>
+      <view class="welcome">欢迎回来</view>
+      <view class="display-name">{{nickName}}</view>
+    </block>
+
+    <button class="enter-btn" bindtap="onEnter">
+      {{hasUserInfo ? '进入预约系统' : '进入预约系统'}}
+    </button>
+
+    <text wx:if="{{hasUserInfo}}" class="reset-link" bindtap="onReset">不是本人？重新登录</text>
+
+    <text class="privacy-hint">自动获取微信信息，用于预约记录展示</text>
+  </view>
+</view>
