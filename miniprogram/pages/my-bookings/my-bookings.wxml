@@ -1,0 +1,29 @@
+<navigation-bar title="我的预约" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="page" scroll-y type="list">
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+  <block wx:else>
+    <view wx:if="{{bookings.length === 0}}" class="empty">
+      <text class="empty-text">暂无预约记录</text>
+    </view>
+    <view wx:for="{{bookings}}" wx:key="_id" class="booking-card">
+      <view class="card-top">
+        <view class="card-left">
+          <view class="card-topic">{{item.topic}}</view>
+          <view class="card-room">{{item.roomName}}</view>
+        </view>
+        <view class="card-status {{item.status}}">
+          {{item.status === 'active' ? '进行中' : '已取消'}}
+        </view>
+      </view>
+      <view class="card-bottom">
+        <text class="card-info">{{item.date}}  {{item.timeRange}}</text>
+        <view
+          wx:if="{{item.status === 'active'}}"
+          class="cancel-btn"
+          data-id="{{item._id}}"
+          bindtap="onCancel"
+        >取消预约</view>
+      </view>
+    </view>
+  </block>
+</scroll-view>
