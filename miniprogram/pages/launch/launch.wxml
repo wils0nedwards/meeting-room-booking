@@ -1,8 +1,8 @@
 <view class="page">
   <view class="card">
     <view class="logo">🏢</view>
-    <view class="title">会议室预约</view>
-    <view class="slogan">请输入信息开始使用</view>
+    <view class="title">401所会议室预约小程序</view>
+    <view class="slogan"></view>
 
     <block wx:if="{{!hasUserInfo}}">
       <view class="field">

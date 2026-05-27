@@ -117,7 +117,7 @@ Component({
         startSlot,
         slotCount,
         topic,
-        userName: getApp<IAppOption>().globalData.userInfo?.name || '',
+        userName: (getApp<IAppOption>().globalData.userInfo || {} as any).name || '',
       })
 
       this.setData({ submitting: false })
