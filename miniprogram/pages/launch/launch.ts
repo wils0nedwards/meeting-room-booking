@@ -1,66 +1,81 @@
-const defaultAvatarUrl = 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'
+import { callFunction } from '../../utils/cloud'
 
 interface UserInfo {
-  avatarUrl: string
-  nickName: string
+  name: string
+  phone: string
 }
 
 Component({
   data: {
-    avatarUrl: defaultAvatarUrl,
-    nickName: '',
+    name: '',
+    phone: '',
+    loading: false,
     hasUserInfo: false,
-    canIUseNicknameComp: wx.canIUse('input.type.nickname'),
   },
   lifetimes: {
     attached() {
       const cached = wx.getStorageSync('userInfo')
-      if (cached && cached.nickName) {
-        this.setData({
-          avatarUrl: cached.avatarUrl || defaultAvatarUrl,
-          nickName: cached.nickName,
-          hasUserInfo: true,
-        })
+      if (cached && cached.name && cached.phone) {
+        this.setData({ name: cached.name, phone: cached.phone, hasUserInfo: true })
         // 自动跳转
-        setTimeout(() => this.enterApp(), 1200)
+        setTimeout(() => this.enterApp(), 1000)
       }
     },
   },
   methods: {
-    onChooseAvatar(e: any) {
-      this.setData({ avatarUrl: e.detail.avatarUrl })
+    onNameInput(e: any) {
+      this.setData({ name: e.detail.value })
+    },
+    onPhoneInput(e: any) {
+      this.setData({ phone: e.detail.value })
     },
 
-    onInputNickname(e: any) {
-      this.setData({ nickName: e.detail.value })
+    async onLogin() {
+      await this.doAction('login')
     },
 
-    onEnter() {
-      if (this.data.hasUserInfo) {
-        this.enterApp()
+    async onRegister() {
+      await this.doAction('register')
+    },
+
+    async doAction(action: 'login' | 'register') {
+      const { name, phone } = this.data
+      if (!name.trim()) {
+        wx.showToast({ title: '请输入姓名', icon: 'none' })
+        return
+      }
+      if (!/^1\d{10}$/.test(phone)) {
+        wx.showToast({ title: '请输入正确的手机号', icon: 'none' })
         return
       }
 
-      const { avatarUrl, nickName } = this.data
-      if (!nickName.trim()) {
-        wx.showToast({ title: '请输入昵称', icon: 'none' })
-        return
+      this.setData({ loading: true })
+
+      try {
+        const res = await callFunction<{ success: boolean; message?: string; user?: UserInfo }>('loginRegister', {
+          action,
+          name: name.trim(),
+          phone,
+        })
+
+        if (res.success && res.user) {
+          wx.setStorageSync('userInfo', res.user)
+          const app = getApp<IAppOption>()
+          app.globalData.userInfo = res.user
+          this.enterApp()
+        } else {
+          wx.showToast({ title: res.message || '操作失败', icon: 'none' })
+        }
+      } catch (e) {
+        console.error(e)
+        wx.showToast({ title: '网络错误，请重试', icon: 'none' })
+      } finally {
+        this.setData({ loading: false })
       }
-
-      const userInfo: UserInfo = { avatarUrl, nickName: nickName.trim() }
-      wx.setStorageSync('userInfo', userInfo)
-      const app = getApp<IAppOption>()
-      app.globalData.userInfo = userInfo
-
-      this.enterApp()
     },
 
     onReset() {
-      this.setData({
-        avatarUrl: defaultAvatarUrl,
-        nickName: '',
-        hasUserInfo: false,
-      })
+      this.setData({ name: '', phone: '', hasUserInfo: false })
       wx.removeStorageSync('userInfo')
     },
 

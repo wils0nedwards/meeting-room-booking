@@ -3,6 +3,6 @@
 interface IAppOption {
   globalData: {
     isAdmin: boolean,
-    userInfo?: { avatarUrl: string; nickName: string },
+    userInfo?: { name: string; phone: string },
   }
 }
