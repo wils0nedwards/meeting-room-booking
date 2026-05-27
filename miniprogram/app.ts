@@ -1,18 +1,24 @@
 // app.ts
 App<IAppOption>({
-  globalData: {},
+  globalData: {
+    isAdmin: false,
+  },
   onLaunch() {
-    // 展示本地存储能力
-    const logs = wx.getStorageSync('logs') || []
-    logs.unshift(Date.now())
-    wx.setStorageSync('logs', logs)
-
-    // 登录
-    wx.login({
-      success: res => {
-        console.log(res.code)
-        // 发送 res.code 到后台换取 openId, sessionKey, unionId
-      },
+    if (!wx.cloud) {
+      console.error('请使用 2.2.3 或以上的基础库以使用云能力')
+      return
+    }
+    wx.cloud.init({
+      env: 'cloud1-0goqir9bcddadb47',
+      traceUser: true,
     })
+    this.checkAdmin()
+  },
+  async checkAdmin() {
+    const db = wx.cloud.database()
+    const res = await db.collection('admins').where({
+      _openid: '{openid}',
+    }).count()
+    this.globalData.isAdmin = res.total > 0
   },
 })

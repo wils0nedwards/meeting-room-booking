@@ -1,0 +1,105 @@
+<h2>页面结构 & 导航设计</h2>
+<p class="subtitle">底部 Tab 导航 + 子页面跳转</p>
+
+<div class="section">
+  <h3>Tab 导航（3个底部标签）</h3>
+  <div class="mockup">
+    <div class="mockup-body">
+      <div style="display:flex;border-bottom:2px solid #eee;">
+        <div style="flex:1;text-align:center;padding:12px 0;color:#1677ff;border-bottom:2px solid #1677ff;font-weight:bold;">🏠 预约会议室</div>
+        <div style="flex:1;text-align:center;padding:12px 0;color:#999;">📋 我的预约</div>
+        <div style="flex:1;text-align:center;padding:12px 0;color:#999;">⚙️ 管理</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>完整页面流</h3>
+  <div class="mockup">
+    <div class="mockup-body" style="padding:16px;font-family:monospace;font-size:13px;line-height:2;">
+      <div style="display:flex;gap:20px;">
+        <div style="flex:1;">
+          <div style="font-weight:bold;color:#1677ff;">Tab 1: 预约会议室</div>
+          <div style="margin-left:12px;color:#555;">
+            ├── 会议室列表页 (首页)<br>
+            │   └── 点击 → <span style="color:#333;">会议室详情页</span><br>
+            │       &nbsp;&nbsp;&nbsp;&nbsp;├── 日期选择器<br>
+            │       &nbsp;&nbsp;&nbsp;&nbsp;├── 时段网格 (8:00-20:00)<br>
+            │       &nbsp;&nbsp;&nbsp;&nbsp;└── 提交预约按钮<br>
+            │       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 弹窗：填写会议主题
+          </div>
+        </div>
+        <div style="flex:1;">
+          <div style="font-weight:bold;color:#333;">Tab 2: 我的预约</div>
+          <div style="margin-left:12px;color:#555;">
+            ├── 我的预约列表<br>
+            │   └── 可点击取消预约
+          </div>
+          <div style="font-weight:bold;color:#333;margin-top:12px;">Tab 3: 管理 (仅管理员可见)</div>
+          <div style="margin-left:12px;color:#555;">
+            ├── 会议室管理<br>
+            │   ├── 添加会议室<br>
+            │   └── 删除会议室<br>
+            └── 全部预约管理<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;└── 可取消任意预约
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>关键交互流</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div class="mockup">
+      <div class="mockup-header">预约流程</div>
+      <div class="mockup-body" style="padding:12px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="background:#1677ff;color:white;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;">1</span>
+          选择会议室
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="background:#1677ff;color:white;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;">2</span>
+          选择日期
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="background:#1677ff;color:white;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;">3</span>
+          点击连选空闲时段
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="background:#1677ff;color:white;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;">4</span>
+          填写会议主题
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="background:#1677ff;color:white;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;">5</span>
+          提交云函数检查冲突
+        </div>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">防重复预约</div>
+      <div class="mockup-body" style="padding:12px;">
+        <p style="font-size:13px;margin-bottom:8px;">提交时云函数执行：</p>
+        <ol style="font-size:13px;padding-left:16px;color:#555;">
+          <li style="margin-bottom:6px;">查询目标时段是否已被预约</li>
+          <li style="margin-bottom:6px;">若冲突 → 返回错误提示用户</li>
+          <li>若无冲突 → 写入预约记录</li>
+        </ol>
+        <p style="font-size:12px;color:#999;margin-top:8px;">用户端在打开详情页时也重新拉取最新数据，避免过期缓存</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>页面文件映射</h3>
+  <table style="width:100%;font-size:13px;border-collapse:collapse;">
+    <tr style="background:#f5f5f5;">
+      <th style="padding:8px;text-align:left;border:1px solid #ddd;">页面</th>
+      <th style="padding:8px;text-align:left;border:1px solid #ddd;">路径</th>
+      <th style="padding:8px;text-align:left;border:1px solid #ddd;">说明</th>
+    </tr>
+    <tr><td style="padding:8px;border:1px solid #ddd;">会议室列表</td><td style="padding:8px;border:1px solid #ddd;font-family:monospace;">pages/index/index</td><td style="padding:8px;border:1px solid #ddd;">首页 Tab，会议室卡片列表</td></tr>
+    <tr><td style="padding:8px;border:1px solid #ddd;">会议室详情</td><td style="padding:8px;border:1px solid #ddd;font-family:monospace;">pages/room-detail/room-detail</td><td style="padding:8px;border:1px solid #ddd;">时段表 + 预约</td></tr>
+    <tr><td style="padding:8px;border:1px solid #ddd;">我的预约</td><td style="padding:8px;border:1px solid #ddd;font-family:monospace;">pages/my-bookings/my-bookings</td><td style="padding:8px;border:1px solid #ddd;">Tab，查看/取消</td></tr>
+    <tr><td style="padding:8px;border:1px solid #ddd;">管理</td><td style="padding:8px;border:1px solid #ddd;font-family:monospace;">pages/admin/admin</td><td style="padding:8px;border:1px solid #ddd;">Tab (仅管理员)，会议室+预约管理</td></tr>
+  </table>
+</div>
+
+<p style="margin-top:24px;color:#666;">这个页面结构和导航设计是否符合你的预期？有什么需要调整的吗？</p>

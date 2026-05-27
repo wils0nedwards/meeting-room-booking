@@ -1,10 +1,13 @@
-/**app.wxss**/
-.container {
-  height: 100%;
+page {
+  --slot-free: #e8f5e9;
+  --slot-free-text: #2e7d32;
+  --slot-booked: #ffebee;
+  --slot-booked-text: #c62828;
+  --slot-selected: #1677ff;
+  --slot-selected-text: #ffffff;
+  --radius: 8px;
+  height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 200rpx 0;
-  box-sizing: border-box;
-} 
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}

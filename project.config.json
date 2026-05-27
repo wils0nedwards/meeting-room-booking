@@ -47,5 +47,6 @@
     "ignore": [],
     "include": []
   },
-  "appid": "wx2398c313867275ba"
+  "appid": "wx2398c313867275ba",
+  "cloudfunctionRoot": "cloudfunctions/"
 }

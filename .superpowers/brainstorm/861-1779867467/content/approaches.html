@@ -1,0 +1,114 @@
+<h2>会议室预约系统 — 三种架构方案</h2>
+<p class="subtitle">所有方案均使用微信云开发（云数据库 + 云函数），区别在于页面结构和用户体验</p>
+
+<div class="section">
+  <h3>方案 A — 日历卡片式</h3>
+  <p>一个主页面承载所有核心功能：顶部日期选择器，下方会议室卡片列表。点击时段格子即可预约，点击已预约格子查看详情或取消。底部导航只设两个 Tab（预约 / 我的）。</p>
+  <div class="mockup">
+    <div class="mockup-header">首页预览</div>
+    <div class="mockup-body" style="padding:16px;background:#f5f5f5;">
+      <div style="display:flex;justify-content:space-between;align-items:center;background:white;padding:12px;border-radius:8px;margin-bottom:10px;">
+        <span>&lt; 5月27日 周三 &gt;</span>
+      </div>
+      <div style="background:white;border-radius:8px;padding:12px;margin-bottom:10px;">
+        <div style="font-weight:bold;margin-bottom:8px;">会议室 A (8人)</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          <span style="background:#4CAF50;color:white;padding:4px 8px;border-radius:4px;font-size:12px;cursor:pointer;">8:00</span>
+          <span style="background:#4CAF50;color:white;padding:4px 8px;border-radius:4px;font-size:12px;">8:30</span>
+          <span style="background:#f44336;color:white;padding:4px 8px;border-radius:4px;font-size:12px;">9:00</span>
+          <span style="background:#f44336;color:white;padding:4px 8px;border-radius:4px;font-size:12px;">9:30</span>
+          <span style="background:#4CAF50;color:white;padding:4px 8px;border-radius:4px;font-size:12px;">10:00</span>
+          <span style="background:#4CAF50;color:white;padding:4px 8px;border-radius:4px;font-size:12px;">10:30</span>
+        </div>
+      </div>
+      <div style="background:white;border-radius:8px;padding:12px;">
+        <div style="font-weight:bold;margin-bottom:8px;">会议室 B (4人)</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          <span style="background:#4CAF50;color:white;padding:4px 8px;border-radius:4px;font-size:12px;">8:00</span>
+          <span style="background:#4CAF50;color:white;padding:4px 8px;border-radius:4px;font-size:12px;">8:30</span>
+          <span style="background:#4CAF50;color:white;padding:4px 8px;border-radius:4px;font-size:12px;">9:00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros"><h4>优点</h4><ul><li>所有会议室一目了然</li><li>操作路径最短</li><li>适合会议室数量 ≤10</li></ul></div>
+    <div class="cons"><h4>缺点</h4><ul><li>会议室多时需要滚动</li><li>24个格子在小屏幕上较密集</li></ul></div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>方案 B — 列表 + 详情式</h3>
+  <p>第一页显示会议室列表（卡片带缩略状态），点击进入单个会议室的详细时间表。预约流程：选会议室 → 选日期 → 选时段 → 填写主题 → 提交。</p>
+  <div class="mockup">
+    <div class="mockup-header">列表 → 详情两步操作</div>
+    <div class="mockup-body" style="display:flex;gap:12px;padding:16px;background:#f5f5f5;">
+      <div style="flex:1;background:white;border-radius:8px;padding:12px;">
+        <div style="font-weight:bold;margin-bottom:8px;">会议室列表</div>
+        <div class="placeholder" style="margin-bottom:6px;">🏢 会议室 A (8人)</div>
+        <div class="placeholder" style="margin-bottom:6px;">🏢 会议室 B (4人)</div>
+        <div class="placeholder">🏢 会议室 C (10人)</div>
+      </div>
+      <div style="flex:1;background:white;border-radius:8px;padding:12px;">
+        <div style="font-weight:bold;margin-bottom:8px;">会议室A 详情</div>
+        <div class="placeholder" style="margin-bottom:6px;">📅 5月27日</div>
+        <div class="placeholder" style="margin-bottom:6px;">⬜ 8:00-9:00 空闲</div>
+        <div class="placeholder" style="margin-bottom:6px;">🟥 9:00-10:00 已约</div>
+        <div class="placeholder">⬜ 10:00-11:00 空闲</div>
+      </div>
+    </div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros"><h4>优点</h4><ul><li>信息层次清晰</li><li>单个会议室预约体验好</li><li>扩展性好</li></ul></div>
+    <div class="cons"><h4>缺点</h4><ul><li>需要两个页面跳转</li><li>无法同时对比多会议室空闲</li></ul></div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>方案 C — 时间表格视图（推荐）</h3>
+  <p>以时间轴为行、会议室为列展示表格。一格 30 分钟，横向对比所有会议室。选日期后在一个页面上看清全局，点击格子即预约。</p>
+  <div class="mockup">
+    <div class="mockup-header">时间表格一览</div>
+    <div class="mockup-body" style="padding:16px;background:#f5f5f5;">
+      <table style="width:100%;font-size:11px;border-collapse:collapse;background:white;border-radius:8px;overflow:hidden;">
+        <tr style="background:#f0f0f0;">
+          <td style="padding:6px;border:1px solid #ddd;font-weight:bold;">时间</td>
+          <td style="padding:6px;border:1px solid #ddd;font-weight:bold;">A室(8人)</td>
+          <td style="padding:6px;border:1px solid #ddd;font-weight:bold;">B室(4人)</td>
+          <td style="padding:6px;border:1px solid #ddd;font-weight:bold;">C室(10人)</td>
+        </tr>
+        <tr><td style="padding:4px;border:1px solid #ddd;">8:00-8:30</td><td style="background:#e8f5e9;border:1px solid #ddd;text-align:center;cursor:pointer;">✓</td><td style="background:#e8f5e9;border:1px solid #ddd;text-align:center;">✓</td><td style="background:#ffebee;border:1px solid #ddd;text-align:center;">✗</td></tr>
+        <tr><td style="padding:4px;border:1px solid #ddd;">8:30-9:00</td><td style="background:#e8f5e9;border:1px solid #ddd;text-align:center;">✓</td><td style="background:#ffebee;border:1px solid #ddd;text-align:center;">✗</td><td style="background:#ffebee;border:1px solid #ddd;text-align:center;">✗</td></tr>
+        <tr><td style="padding:4px;border:1px solid #ddd;">9:00-9:30</td><td style="background:#e8f5e9;border:1px solid #ddd;text-align:center;">✓</td><td style="background:#e8f5e9;border:1px solid #ddd;text-align:center;">✓</td><td style="background:#e8f5e9;border:1px solid #ddd;text-align:center;">✓</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros"><h4>优点</h4><ul><li>类似 Google Calendar / 主流预约系统</li><li>一屏看清全部会议室可用情况</li><li>多格连选自然直观</li></ul></div>
+    <div class="cons"><h4>缺点</h4><ul><li>会议室超过5个时需要横向滚动</li><li>实现复杂度最高</li></ul></div>
+  </div>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>方案 C — 时间表格视图</h3>
+      <p>推荐。信息密度高、对比直观、连选自然</p>
+    </div>
+  </div>
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>方案 A — 日历卡片式</h3>
+      <p>简洁直观，适合会议室数量少的情况</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>方案 B — 列表 + 详情式</h3>
+      <p>层次清晰，体验接近传统 App</p>
+    </div>
+  </div>
+</div>

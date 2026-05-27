@@ -1,0 +1,98 @@
+<h2>云数据库设计</h2>
+<p class="subtitle">3 个集合：rooms、bookings、admins</p>
+
+<div class="section">
+  <h3>1. rooms — 会议室</h3>
+  <table style="width:100%;font-size:12px;border-collapse:collapse;margin-bottom:12px;">
+    <tr style="background:#f5f5f5;">
+      <th style="padding:6px;text-align:left;border:1px solid #ddd;">字段</th>
+      <th style="padding:6px;text-align:left;border:1px solid #ddd;">类型</th>
+      <th style="padding:6px;text-align:left;border:1px solid #ddd;">说明</th>
+    </tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">_id</td><td style="padding:6px;border:1px solid #ddd;">string</td><td style="padding:6px;border:1px solid #ddd;">自动生成</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">name</td><td style="padding:6px;border:1px solid #ddd;">string</td><td style="padding:6px;border:1px solid #ddd;">会议室名称，如 "会议室A"</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">capacity</td><td style="padding:6px;border:1px solid #ddd;">number</td><td style="padding:6px;border:1px solid #ddd;">容纳人数，如 8</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">floor</td><td style="padding:6px;border:1px solid #ddd;">string</td><td style="padding:6px;border:1px solid #ddd;">楼层位置，如 "3楼"（可选）</td></tr>
+    <tr style="background:#fff3e0;"><td style="padding:6px;border:1px solid #ddd;">status</td><td style="padding:6px;border:1px solid #ddd;">string</td><td style="padding:6px;border:1px solid #ddd;">"active" | "deleted"（软删除）</td></tr>
+  </table>
+  <div class="mockup">
+    <div class="mockup-header">示例数据</div>
+    <div class="mockup-body" style="padding:12px;font-family:monospace;font-size:11px;white-space:pre;overflow-x:auto;">
+{ _id: "r001", name: "会议室A", capacity: 8, floor: "3楼", status: "active" }
+{ _id: "r002", name: "会议室B", capacity: 4, floor: "3楼", status: "active" }
+{ _id: "r003", name: "大会议室", capacity: 20, floor: "5楼", status: "active" }
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>2. bookings — 预约记录</h3>
+  <table style="width:100%;font-size:12px;border-collapse:collapse;margin-bottom:12px;">
+    <tr style="background:#f5f5f5;">
+      <th style="padding:6px;text-align:left;border:1px solid #ddd;">字段</th>
+      <th style="padding:6px;text-align:left;border:1px solid #ddd;">类型</th>
+      <th style="padding:6px;text-align:left;border:1px solid #ddd;">说明</th>
+    </tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">_id</td><td style="padding:6px;border:1px solid #ddd;">string</td><td style="padding:6px;border:1px solid #ddd;">自动生成</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">roomId</td><td style="padding:6px;border:1px solid #ddd;">string</td><td style="padding:6px;border:1px solid #ddd;">关联 rooms._id</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">_openid</td><td style="padding:6px;border:1px solid #ddd;">string</td><td style="padding:6px;border:1px solid #ddd;">微信自动注入，预约人 openId</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">userName</td><td style="padding:6px;border:1px solid #ddd;">string</td><td style="padding:6px;border:1px solid #ddd;">微信昵称</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">date</td><td style="padding:6px;border:1px solid #ddd;">string</td><td style="padding:6px;border:1px solid #ddd;">日期 "2026-05-27"</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">startSlot</td><td style="padding:6px;border:1px solid #ddd;">number</td><td style="padding:6px;border:1px solid #ddd;">起始格索引（0=8:00, 1=8:30, ...）</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">slotCount</td><td style="padding:6px;border:1px solid #ddd;">number</td><td style="padding:6px;border:1px solid #ddd;">占用格子数，1格=30分钟</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">topic</td><td style="padding:6px;border:1px solid #ddd;">string</td><td style="padding:6px;border:1px solid #ddd;">会议主题</td></tr>
+    <tr style="background:#fff3e0;"><td style="padding:6px;border:1px solid #ddd;">status</td><td style="padding:6px;border:1px solid #ddd;">string</td><td style="padding:6px;border:1px solid #ddd;">"active" | "cancelled"</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">createdAt</td><td style="padding:6px;border:1px solid #ddd;">date</td><td style="padding:6px;border:1px solid #ddd;">创建时间</td></tr>
+  </table>
+  <div class="mockup">
+    <div class="mockup-header">示例数据 — 张三预约了会议室A 9:00-10:30（3格）</div>
+    <div class="mockup-body" style="padding:12px;font-family:monospace;font-size:11px;white-space:pre;">
+{ _id: "b001", roomId: "r001", _openid: "oxxx", userName: "张三",
+  date: "2026-05-27", startSlot: 2, slotCount: 3,
+  topic: "产品评审会", status: "active",
+  createdAt: 2026-05-27T10:30:00Z }
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>3. admins — 管理员</h3>
+  <table style="width:100%;font-size:12px;border-collapse:collapse;margin-bottom:12px;">
+    <tr style="background:#f5f5f5;">
+      <th style="padding:6px;text-align:left;border:1px solid #ddd;">字段</th>
+      <th style="padding:6px;text-align:left;border:1px solid #ddd;">类型</th>
+      <th style="padding:6px;text-align:left;border:1px solid #ddd;">说明</th>
+    </tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">_id</td><td style="padding:6px;border:1px solid #ddd;">string</td><td style="padding:6px;border:1px solid #ddd;">自动生成</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">_openid</td><td style="padding:6px;border:1px solid #ddd;">string</td><td style="padding:6px;border:1px solid #ddd;">管理员 openId</td></tr>
+    <tr><td style="padding:6px;border:1px solid #ddd;">name</td><td style="padding:6px;border:1px solid #ddd;">string</td><td style="padding:6px;border:1px solid #ddd;">备注名</td></tr>
+  </table>
+</div>
+
+<div class="section">
+  <h3>slot（时段）计算逻辑</h3>
+  <div style="background:#f8f9fa;padding:16px;border-radius:8px;">
+    <p style="margin-bottom:8px;"><strong>8:00-20:00，30分钟/格 = 24 格</strong></p>
+    <table style="width:100%;font-size:11px;border-collapse:collapse;">
+      <tr>
+        <td style="padding:4px;border:1px solid #ddd;background:#e8f5e9;text-align:center;">格0<br>8:00</td>
+        <td style="padding:4px;border:1px solid #ddd;background:#e8f5e9;text-align:center;">格1<br>8:30</td>
+        <td style="padding:4px;border:1px solid #ddd;background:#ffebee;text-align:center;">格2<br>9:00</td>
+        <td style="padding:4px;border:1px solid #ddd;background:#ffebee;text-align:center;">格3<br>9:30</td>
+        <td style="padding:4px;border:1px solid #ddd;background:#e8f5e9;text-align:center;">格4<br>10:00</td>
+        <td style="padding:4px;border:1px solid #ddd;background:#e8f5e9;text-align:center;">...</td>
+        <td style="padding:4px;border:1px solid #ddd;background:#e8f5e9;text-align:center;">格23<br>19:30</td>
+      </tr>
+    </table>
+    <p style="margin-top:12px;font-size:12px;color:#555;">
+      <strong>时区转换：</strong>数据库只存 slot 索引，前端根据 slot 计算显示时间。<br>
+      <strong>冲突检测：</strong>查询 { roomId, date, status:"active", startSlot 范围重叠 } → 任何重叠即冲突。
+    </p>
+    <pre style="background:#fff;padding:12px;font-size:11px;border-radius:4px;overflow-x:auto;">
+// 冲突检测范围算法
+新预约占用格 [S, S+N-1] → 冲突条件：
+ 存在已约记录 [E, E+M-1] 使得: S < E+M && E < S+N  (即区间重叠)</pre>
+  </div>
+</div>
+
+<p style="margin-top:24px;color:#666;">这个数据模型设计是否符合你的预期？</p>
