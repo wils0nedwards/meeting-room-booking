@@ -1,0 +1,50 @@
+const cloud = require('wx-server-sdk')
+cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
+const db = cloud.database()
+const _ = db.command
+
+exports.main = async (event, context) => {
+  const wxContext = cloud.getWXContext()
+  const { roomId, date, startSlot, slotCount, topic } = event
+
+  if (!roomId || !date || startSlot === undefined || !slotCount || !topic) {
+    return { success: false, message: '参数不完整' }
+  }
+
+  try {
+    const conflicts = await db.collection('bookings')
+      .where({
+        roomId,
+        date,
+        status: 'active',
+        startSlot: _.lt(startSlot + slotCount),
+      })
+      .get()
+
+    const hasConflict = conflicts.data.some(
+      b => b.startSlot + b.slotCount > startSlot
+    )
+
+    if (hasConflict) {
+      return { success: false, message: '该时段已被他人预约，请刷新后重试' }
+    }
+
+    await db.collection('bookings').add({
+      data: {
+        roomId,
+        date,
+        startSlot,
+        slotCount,
+        topic,
+        _openid: wxContext.OPENID,
+        status: 'active',
+        createdAt: new Date(),
+      },
+    })
+
+    return { success: true }
+  } catch (e) {
+    console.error('createBooking error:', e)
+    return { success: false, message: '系统错误，请稍后重试' }
+  }
+}
