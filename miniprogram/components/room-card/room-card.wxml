@@ -2,7 +2,7 @@
   <view class="room-info">
     <view class="room-name">{{room.name}}</view>
     <view class="room-meta">
-      <text class="room-capacity">容纳 {{room.capacity}} 人</text>
+      <text class="room-capacity">可容纳 {{room.capacity}} 人</text>
       <text class="room-tag {{room.hasProjector ? 'tag-yes' : 'tag-no'}}">{{room.hasProjector ? '可投屏' : '不可投屏'}}</text>
       <text wx:if="{{room.floor}}" class="room-floor">{{room.floor}}</text>
     </view>

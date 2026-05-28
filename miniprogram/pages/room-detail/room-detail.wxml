@@ -2,7 +2,7 @@
 <scroll-view class="page" scroll-y type="list">
   <view class="room-info-bar">
     <text class="room-name">{{roomName}}</text>
-    <text class="room-tag">容纳 {{roomCapacity}} 人</text>
+    <text class="room-tag">可容纳 {{roomCapacity}} 人</text>
     <text class="room-tag {{hasProjector ? 'projector-yes' : 'projector-no'}}">{{hasProjector ? '可投屏' : '不可投屏'}}</text>
     <text wx:if="{{roomFloor}}" class="room-tag">{{roomFloor}}</text>
   </view>

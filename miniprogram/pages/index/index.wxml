@@ -1,8 +1,20 @@
 <navigation-bar title="预约会议室" back="{{false}}" color="black" background="#FFF"></navigation-bar>
 <scroll-view class="page" scroll-y type="list">
-  <view class="date-header">
-    <text class="date-text">今天 {{today}}</text>
+  <view class="top-bar">
+    <picker mode="date" value="{{dateStr}}" bindchange="onDateChange">
+      <view class="date-picker">{{dateDisplay}}</view>
+    </picker>
+    <view class="search-box">
+      <input
+        class="search-input"
+        placeholder="搜索会议室名称"
+        value="{{searchText}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+      />
+    </view>
   </view>
+
   <view wx:if="{{loading}}" class="loading">加载中...</view>
   <block wx:else>
     <room-card
