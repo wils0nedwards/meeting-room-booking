@@ -46,8 +46,15 @@ Component({
         wx.showToast({ title: '会议室数据异常', icon: 'none' })
         return
       }
+      const app = getApp<IAppOption>()
+      app.globalData.selectedRoom = {
+        roomId: room._id,
+        roomName: room.name,
+        roomCapacity: room.capacity,
+        roomFloor: room.floor || '',
+      }
       wx.navigateTo({
-        url: `/pages/room-detail/room-detail?roomId=${room._id}&roomName=${encodeURIComponent(room.name)}&roomCapacity=${room.capacity}&roomFloor=${encodeURIComponent(room.floor || '')}`,
+        url: '/pages/room-detail/room-detail',
       })
     },
   },

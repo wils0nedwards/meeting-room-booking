@@ -31,20 +31,19 @@ Component({
   },
   lifetimes: {
     attached() {
-      const pages = getCurrentPages()
-      const current = pages[pages.length - 1] as any
-      const { roomId, roomName, roomCapacity, roomFloor } = current.options
-      console.log('room-detail attached, options:', current.options)
-      if (!roomId) {
+      const app = getApp<IAppOption>()
+      const room = app.globalData.selectedRoom
+      console.log('room-detail attached, room from globalData:', room)
+      if (!room || !room.roomId) {
         wx.showToast({ title: '页面参数错误', icon: 'none' })
         setTimeout(() => wx.navigateBack(), 1500)
         return
       }
       this.setData({
-        roomId,
-        roomName: decodeURIComponent(roomName || ''),
-        roomCapacity: parseInt(roomCapacity) || 0,
-        roomFloor: decodeURIComponent(roomFloor || ''),
+        roomId: room.roomId,
+        roomName: room.roomName,
+        roomCapacity: room.roomCapacity,
+        roomFloor: room.roomFloor || '',
       })
       this.loadBookings()
     },
