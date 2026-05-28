@@ -130,6 +130,14 @@ Component({
       const startSlot = sorted[0]
       const slotCount = sorted[sorted.length - 1] - sorted[0] + 1
 
+      console.log('createBooking params:', {
+        roomId: this.data.roomId,
+        date: this.data.dateStr,
+        startSlot,
+        slotCount,
+        topic,
+      })
+
       this.setData({ submitting: true })
 
       const res = await callFunction<{ success: boolean; message?: string }>('createBooking', {

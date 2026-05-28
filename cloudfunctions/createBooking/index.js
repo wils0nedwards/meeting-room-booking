@@ -7,9 +7,11 @@ exports.main = async (event, context) => {
   const wxContext = cloud.getWXContext()
   const { roomId, date, startSlot, slotCount, topic, userName } = event
 
-  if (!roomId || !date || startSlot === undefined || !slotCount || !topic) {
-    return { success: false, message: '参数不完整' }
-  }
+  if (!roomId) return { success: false, message: '缺少会议室ID' }
+  if (!date) return { success: false, message: '缺少预约日期' }
+  if (startSlot === undefined || startSlot === null) return { success: false, message: '缺少开始时段' }
+  if (!slotCount) return { success: false, message: '缺少时段数量' }
+  if (!topic) return { success: false, message: '请输入会议主题' }
 
   try {
     const conflicts = await db.collection('bookings')

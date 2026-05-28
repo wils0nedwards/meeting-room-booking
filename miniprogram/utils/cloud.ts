@@ -53,7 +53,10 @@ export async function getAllBookings(): Promise<Booking[]> {
 }
 
 export async function checkIsAdmin(): Promise<boolean> {
-  const res = await db.collection('admins').count()
+  // {openid} magic string 替换为当前用户 openId 由服务端完成
+  const res = await db.collection('admins').where({
+    _openid: '{openid}',
+  }).count()
   return res.total > 0
 }
 
