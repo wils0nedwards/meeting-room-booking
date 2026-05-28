@@ -10,9 +10,11 @@
         <input
           class="input"
           placeholder="请输入姓名"
+          placeholder-style="color:#bbb;font-size:16px;"
           value="{{name}}"
           bindinput="onNameInput"
           maxlength="20"
+          adjust-position="{{true}}"
         />
       </view>
 
@@ -22,9 +24,11 @@
           class="input"
           type="number"
           placeholder="请输入手机号"
+          placeholder-style="color:#bbb;font-size:16px;"
           value="{{phone}}"
           bindinput="onPhoneInput"
           maxlength="11"
+          adjust-position="{{true}}"
         />
       </view>
 

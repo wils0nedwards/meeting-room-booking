@@ -64,15 +64,36 @@ Component({
 
     onSlotTap(e: any) {
       const idx: number = e.detail.index
-      const selected = [...this.data.selectedSlots]
-      const pos = selected.indexOf(idx)
-      if (pos >= 0) {
-        selected.splice(pos, 1)
-      } else {
+      const selected: number[] = [...this.data.selectedSlots]
+
+      if (selected.length === 0) {
         selected.push(idx)
+      } else {
+        selected.sort((a, b) => a - b)
+        const first = selected[0]
+        const last = selected[selected.length - 1]
+
+        if (idx >= first && idx <= last) {
+          // 点击已选区域内 → 取消全部选择
+          selected.length = 0
+        } else if (idx === first - 1 || idx === last + 1) {
+          // 点击紧邻区域 → 扩展连续范围
+          selected.push(idx)
+        } else {
+          // 点击不连续位置 → 重新开始选择
+          selected.length = 0
+          selected.push(idx)
+        }
       }
+
       this.setData({ selectedSlots: selected })
       this.refreshSlots()
+    },
+
+    onDateChange(e: any) {
+      const newDate = e.detail.value
+      this.setData({ dateStr: newDate, dateDisplay: formatDateChinese(newDate), selectedSlots: [] })
+      this.loadBookings()
     },
 
     onPrevDay() {

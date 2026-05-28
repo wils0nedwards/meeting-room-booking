@@ -14,10 +14,13 @@
         <input
           class="input"
           placeholder="请输入会议主题"
+          placeholder-style="color:#bbb;font-size:16px;"
           value="{{topic}}"
           bindinput="onTopicInput"
           maxlength="50"
           focus="{{visible}}"
+          adjust-position="{{true}}"
+          confirm-type="done"
         />
       </view>
     </view>

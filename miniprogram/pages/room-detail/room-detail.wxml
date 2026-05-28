@@ -8,7 +8,9 @@
 
   <view class="date-bar">
     <view class="date-arrow" bindtap="onPrevDay">‹</view>
-    <text class="date-display">{{dateDisplay}}</text>
+    <picker mode="date" value="{{dateStr}}" bindchange="onDateChange">
+      <view class="date-display">{{dateDisplay}}</view>
+    </picker>
     <view class="date-arrow" bindtap="onNextDay">›</view>
   </view>
 

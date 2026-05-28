@@ -10,7 +10,7 @@ App<IAppOption>({
       return
     }
     wx.cloud.init({
-      env: 'cloud1-0goqir9bcddadb47',
+      env: 'cloudbase-d0g81q09jd03acef1',
       traceUser: true,
     })
     const cached = wx.getStorageSync('userInfo')
