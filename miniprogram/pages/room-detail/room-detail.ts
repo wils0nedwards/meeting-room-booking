@@ -107,6 +107,21 @@ Component({
       this.loadBookings()
     },
 
+    onPhoneTap(e: any) {
+      const phone = e.currentTarget.dataset.phone
+      if (!phone) return
+      wx.showActionSheet({
+        itemList: ['复制号码', '拨打电话'],
+        success: (res) => {
+          if (res.tapIndex === 0) {
+            wx.setClipboardData({ data: phone, success: () => wx.showToast({ title: '已复制', icon: 'success' }) })
+          } else if (res.tapIndex === 1) {
+            wx.makePhoneCall({ phoneNumber: phone })
+          }
+        },
+      })
+    },
+
     onPrevDay() {
       const d = new Date(this.data.dateStr)
       d.setDate(d.getDate() - 1)

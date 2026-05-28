@@ -21,9 +21,26 @@
 
 .room-meta {
   display: flex;
-  gap: 12px;
-  font-size: 13px;
+  gap: 8px;
+  font-size: 12px;
   color: #999;
+  flex-wrap: wrap;
+}
+
+.room-tag {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.room-tag.tag-yes {
+  color: #1565c0;
+  background: #e3f2fd;
+}
+
+.room-tag.tag-no {
+  color: #999;
+  background: #f5f5f5;
 }
 
 .room-status {

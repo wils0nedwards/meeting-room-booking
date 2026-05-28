@@ -33,7 +33,7 @@
       <view class="b-row">
         <text class="b-label">预约人</text>
         <text class="b-user">{{item.userName}}</text>
-        <text wx:if="{{item.userPhone}}" class="b-phone">{{item.userPhone}}</text>
+        <text wx:if="{{item.userPhone}}" class="b-phone" data-phone="{{item.userPhone}}" bindtap="onPhoneTap">{{item.userPhone}}</text>
       </view>
       <view class="b-row">
         <text class="b-label">时段</text>
