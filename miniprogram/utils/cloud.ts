@@ -41,6 +41,7 @@ export async function getBookings(roomId: string, date: string): Promise<Booking
 
 export async function getMyBookings(): Promise<Booking[]> {
   const res = await db.collection('bookings')
+    .where({ status: 'active' })
     .orderBy('createdAt', 'desc')
     .get()
   return res.data as Booking[]

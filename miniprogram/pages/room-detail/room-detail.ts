@@ -36,7 +36,7 @@ Component({
     attached() {
       const app = getApp<IAppOption>()
       const room = app.globalData.selectedRoom
-      console.log('room-detail attached, room from globalData:', room)
+      const initDate = app.globalData.selectedDate || dateToStr(new Date())
       if (!room || !room.roomId) {
         wx.showToast({ title: '页面参数错误', icon: 'none' })
         setTimeout(() => wx.navigateBack(), 1500)
@@ -48,6 +48,8 @@ Component({
         roomCapacity: room.roomCapacity,
         roomFloor: room.roomFloor || '',
         hasProjector: room.hasProjector || false,
+        dateStr: initDate,
+        dateDisplay: formatDateChinese(initDate),
       })
       this.loadBookings()
     },

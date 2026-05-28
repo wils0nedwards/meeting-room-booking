@@ -73,6 +73,7 @@ Component({
         return
       }
       const app = getApp<IAppOption>()
+      app.globalData.selectedDate = this.data.dateStr
       app.globalData.selectedRoom = {
         roomId: room._id,
         roomName: room.name,

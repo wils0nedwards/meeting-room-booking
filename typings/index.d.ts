@@ -10,5 +10,6 @@ interface IAppOption {
       roomFloor: string
       hasProjector: boolean
     },
+    selectedDate?: string,
   }
 }
