@@ -11,7 +11,7 @@ Component({
   },
   methods: {
     onTap() {
-      this.triggerEvent('tap', { room: this.properties.room })
+      this.triggerEvent('roomtap', { room: this.properties.room })
     },
   },
 })

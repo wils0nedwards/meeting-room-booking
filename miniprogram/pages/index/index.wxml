@@ -10,7 +10,7 @@
       wx:key="_id"
       room="{{item}}"
       freeCount="{{roomFreeCounts[item._id]}}"
-      bind:tap="onRoomTap"
+      bind:roomtap="onRoomTap"
     />
     <view wx:if="{{rooms.length === 0}}" class="empty">暂无可用会议室</view>
   </block>
