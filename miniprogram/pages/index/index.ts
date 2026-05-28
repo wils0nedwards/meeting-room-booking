@@ -41,6 +41,11 @@ Component({
     },
     onRoomTap(e: any) {
       const room = e.detail.room
+      console.log('room tapped:', room)
+      if (!room || !room._id) {
+        wx.showToast({ title: '会议室数据异常', icon: 'none' })
+        return
+      }
       wx.navigateTo({
         url: `/pages/room-detail/room-detail?roomId=${room._id}&roomName=${encodeURIComponent(room.name)}&roomCapacity=${room.capacity}&roomFloor=${encodeURIComponent(room.floor || '')}`,
       })
