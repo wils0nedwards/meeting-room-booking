@@ -18,6 +18,8 @@ Component({
   },
   pageLifetimes: {
     show() {
+      const today = dateToStr(new Date())
+      this.setData({ dateStr: today, dateDisplay: formatDateChinese(today) })
       this.loadData()
     },
   },
