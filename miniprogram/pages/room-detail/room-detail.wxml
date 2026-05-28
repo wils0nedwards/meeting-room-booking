@@ -23,10 +23,20 @@
   <slot-grid slotStatus="{{slotStatus}}" bind:slottap="onSlotTap" />
 
   <view class="booking-list" wx:if="{{bookings.length > 0}}">
-    <view class="list-title">当日预约</view>
+    <view class="list-title">已预约情况</view>
     <view wx:for="{{bookings}}" wx:key="_id" class="booking-item">
-      <view class="b-topic">{{item.topic}}</view>
-      <view class="b-time">{{item.timeRange}}</view>
+      <view class="b-row">
+        <text class="b-label">预约主题</text>
+        <text class="b-topic">{{item.topic}}</text>
+      </view>
+      <view class="b-row">
+        <text class="b-label">预约人</text>
+        <text class="b-user">{{item.userName}}</text>
+      </view>
+      <view class="b-row">
+        <text class="b-label">时段</text>
+        <text class="b-time">{{item.timeRange}}</text>
+      </view>
     </view>
   </view>
 </scroll-view>

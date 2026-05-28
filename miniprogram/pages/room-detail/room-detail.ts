@@ -10,6 +10,7 @@ import {
 interface BookingItem {
   _id: string
   topic: string
+  userName: string
   startSlot: number
   slotCount: number
   timeRange: string
@@ -53,6 +54,7 @@ Component({
       const raw = await getBookings(this.data.roomId, this.data.dateStr)
       const bookings: BookingItem[] = raw.map(b => ({
         ...b,
+        userName: b.userName || '未知用户',
         timeRange: slotsToTimeRange(b.startSlot, b.slotCount),
       }))
       this.setData({ bookings })

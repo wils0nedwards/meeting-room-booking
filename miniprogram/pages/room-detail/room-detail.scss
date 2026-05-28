@@ -99,15 +99,36 @@
   margin-bottom: 6px;
 }
 
+.b-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.b-label {
+  font-size: 11px;
+  color: #999;
+  background: #f5f5f5;
+  padding: 1px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
 .b-topic {
   font-size: 14px;
   font-weight: 500;
+  color: #333;
+}
+
+.b-user {
+  font-size: 13px;
+  color: #666;
 }
 
 .b-time {
-  font-size: 12px;
-  color: #999;
-  margin-top: 2px;
+  font-size: 13px;
+  color: #666;
 }
 
 .submit-bar {

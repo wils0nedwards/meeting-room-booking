@@ -14,6 +14,7 @@ export interface Booking {
   _id: string
   roomId: string
   _openid: string
+  userName?: string
   date: string
   startSlot: number
   slotCount: number
