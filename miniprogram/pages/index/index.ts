@@ -52,6 +52,7 @@ Component({
         roomName: room.name,
         roomCapacity: room.capacity,
         roomFloor: room.floor || '',
+        hasProjector: room.hasProjector || false,
       }
       wx.navigateTo({
         url: '/pages/room-detail/room-detail',

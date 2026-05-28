@@ -7,6 +7,7 @@ export interface Room {
   name: string
   capacity: number
   floor?: string
+  hasProjector: boolean
   status: string
 }
 
@@ -15,6 +16,7 @@ export interface Booking {
   roomId: string
   _openid: string
   userName?: string
+  userPhone?: string
   date: string
   startSlot: number
   slotCount: number
@@ -42,23 +44,6 @@ export async function getMyBookings(): Promise<Booking[]> {
     .orderBy('createdAt', 'desc')
     .get()
   return res.data as Booking[]
-}
-
-export async function getAllBookings(): Promise<Booking[]> {
-  const res = await db.collection('bookings')
-    .where({ status: 'active' })
-    .orderBy('date', 'desc')
-    .orderBy('createdAt', 'desc')
-    .get()
-  return res.data as Booking[]
-}
-
-export async function checkIsAdmin(): Promise<boolean> {
-  // {openid} magic string 替换为当前用户 openId 由服务端完成
-  const res = await db.collection('admins').where({
-    _openid: '{openid}',
-  }).count()
-  return res.total > 0
 }
 
 export async function callFunction<T = any>(name: string, data: Record<string, any>): Promise<T> {

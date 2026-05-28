@@ -16,13 +16,7 @@ exports.main = async (event, context) => {
       return { success: false, message: '预约不存在' }
     }
 
-    const adminRes = await db.collection('admins')
-      .where({ _openid: wxContext.OPENID })
-      .count()
-    const isAdmin = adminRes.total > 0
-    const isOwner = booking.data._openid === wxContext.OPENID
-
-    if (!isOwner && !isAdmin) {
+    if (booking.data._openid !== wxContext.OPENID) {
       return { success: false, message: '无权取消此预约' }
     }
 

@@ -5,7 +5,7 @@ const _ = db.command
 
 exports.main = async (event, context) => {
   const wxContext = cloud.getWXContext()
-  const { roomId, date, startSlot, slotCount, topic, userName } = event
+  const { roomId, date, startSlot, slotCount, topic, userName, userPhone } = event
 
   if (!roomId) return { success: false, message: '缺少会议室ID' }
   if (!date) return { success: false, message: '缺少预约日期' }
@@ -39,6 +39,7 @@ exports.main = async (event, context) => {
         slotCount,
         topic,
         userName: userName || '',
+        userPhone: userPhone || '',
         _openid: wxContext.OPENID,
         status: 'active',
         createdAt: new Date(),

@@ -1,7 +1,6 @@
 // app.ts
 App<IAppOption>({
   globalData: {
-    isAdmin: false,
     userInfo: undefined,
   },
   onLaunch() {
@@ -16,20 +15,6 @@ App<IAppOption>({
     const cached = wx.getStorageSync('userInfo')
     if (cached) {
       this.globalData.userInfo = cached
-    }
-    // Best-effort admin check on launch; pages re-verify independently.
-    this.checkAdmin()
-  },
-  async checkAdmin() {
-    try {
-      const db = wx.cloud.database()
-      const res = await db.collection('admins').where({
-        _openid: '{openid}',
-      }).count()
-      this.globalData.isAdmin = res.total > 0
-    } catch (e) {
-      console.error('checkAdmin failed:', e)
-      this.globalData.isAdmin = false
     }
   },
 })

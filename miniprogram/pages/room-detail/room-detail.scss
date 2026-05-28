@@ -25,6 +25,11 @@
   border-radius: 10px;
 }
 
+.room-tag.projector {
+  color: #1565c0;
+  background: #e3f2fd;
+}
+
 .date-bar {
   display: flex;
   align-items: center;
@@ -123,7 +128,14 @@
 
 .b-user {
   font-size: 13px;
-  color: #666;
+  color: #333;
+  font-weight: 500;
+}
+
+.b-phone {
+  font-size: 12px;
+  color: #999;
+  margin-left: 6px;
 }
 
 .b-time {

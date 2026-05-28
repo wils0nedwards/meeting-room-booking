@@ -3,8 +3,7 @@
     "pages/launch/launch",
     "pages/index/index",
     "pages/room-detail/room-detail",
-    "pages/my-bookings/my-bookings",
-    "pages/admin/admin"
+    "pages/my-bookings/my-bookings"
   ],
   "window": {
     "navigationBarTextStyle": "black",
@@ -23,10 +22,6 @@
       {
         "pagePath": "pages/my-bookings/my-bookings",
         "text": "我的预约"
-      },
-      {
-        "pagePath": "pages/admin/admin",
-        "text": "管理"
       }
     ]
   },

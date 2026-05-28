@@ -11,6 +11,7 @@ interface BookingItem {
   _id: string
   topic: string
   userName: string
+  userPhone: string
   startSlot: number
   slotCount: number
   timeRange: string
@@ -29,6 +30,7 @@ Component({
     submitting: false,
     roomCapacity: 0,
     roomFloor: '',
+    hasProjector: false,
   },
   lifetimes: {
     attached() {
@@ -45,6 +47,7 @@ Component({
         roomName: room.roomName,
         roomCapacity: room.roomCapacity,
         roomFloor: room.roomFloor || '',
+        hasProjector: room.hasProjector || false,
       })
       this.loadBookings()
     },
@@ -55,6 +58,7 @@ Component({
       const bookings: BookingItem[] = raw.map(b => ({
         ...b,
         userName: b.userName || '未知用户',
+        userPhone: b.userPhone || '',
         timeRange: slotsToTimeRange(b.startSlot, b.slotCount),
       }))
       this.setData({ bookings })
@@ -154,6 +158,7 @@ Component({
         slotCount,
         topic,
         userName: (getApp<IAppOption>().globalData.userInfo || {} as any).name || '',
+        userPhone: (getApp<IAppOption>().globalData.userInfo || {} as any).phone || '',
       })
 
       this.setData({ submitting: false })
