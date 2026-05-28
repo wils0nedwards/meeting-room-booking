@@ -3,6 +3,7 @@ import {
   dateToStr,
   formatDateChinese,
   buildSlotStatus,
+  getExpiredSlotCount,
   slotsToTimeRange,
   TOTAL_SLOTS,
 } from '../../utils/slot'
@@ -68,9 +69,12 @@ Component({
     },
 
     refreshSlots() {
+      const expiredCount = getExpiredSlotCount(this.data.dateStr)
       const slotStatus = buildSlotStatus(
         this.data.bookings.map(b => ({ startSlot: b.startSlot, slotCount: b.slotCount })),
         this.data.selectedSlots,
+        TOTAL_SLOTS,
+        expiredCount,
       )
       this.setData({ slotStatus })
     },

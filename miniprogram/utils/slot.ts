@@ -31,15 +31,33 @@ export function formatDateChinese(dateStr: string): string {
   return `${d.getMonth() + 1}月${d.getDate()}日 ${weekDays[d.getDay()]}`
 }
 
+export type SlotStatus = 'free' | 'booked' | 'selected' | 'expired'
+
+export function getExpiredSlotCount(dateStr: string): number {
+  const today = dateToStr(new Date())
+  if (dateStr > today) return 0
+  if (dateStr < today) return TOTAL_SLOTS
+  const now = new Date()
+  const currentMinutes = now.getHours() * 60 + now.getMinutes()
+  const lastBookable = currentMinutes - 30 // 30-min grace period
+  const slotEndMinutes = lastBookable - SLOT_START_HOUR * 60
+  if (slotEndMinutes <= 0) return 0
+  return Math.min(Math.ceil(slotEndMinutes / SLOT_MINUTES), TOTAL_SLOTS)
+}
+
 export function buildSlotStatus(
   bookings: { startSlot: number; slotCount: number }[],
   selectedSlots: number[],
   totalSlots: number = TOTAL_SLOTS,
-): ('free' | 'booked' | 'selected')[] {
-  const slots: ('free' | 'booked' | 'selected')[] = new Array(totalSlots).fill('free')
+  expiredCount: number = 0,
+): SlotStatus[] {
+  const slots: SlotStatus[] = new Array(totalSlots).fill('free')
+  for (let i = 0; i < expiredCount && i < totalSlots; i++) {
+    slots[i] = 'expired'
+  }
   for (const b of bookings) {
     for (let i = b.startSlot; i < b.startSlot + b.slotCount; i++) {
-      if (i < totalSlots) slots[i] = 'booked'
+      if (i < totalSlots && slots[i] !== 'expired') slots[i] = 'booked'
     }
   }
   for (const i of selectedSlots) {

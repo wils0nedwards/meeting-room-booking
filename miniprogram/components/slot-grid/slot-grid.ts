@@ -23,7 +23,7 @@ Component({
     onSlotTap(e: any) {
       const index = e.currentTarget.dataset.index
       const status = this.properties.slotStatus[index]
-      if (status === 'booked') return
+      if (status === 'booked' || status === 'expired') return
       this.triggerEvent('slottap', { index })
     },
   },

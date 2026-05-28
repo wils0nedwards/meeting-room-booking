@@ -30,6 +30,11 @@
   transform: scale(1.05);
 }
 
+.slot.expired {
+  background: var(--slot-expired);
+  color: var(--slot-expired-text);
+}
+
 .slot-time {
   pointer-events: none;
 }

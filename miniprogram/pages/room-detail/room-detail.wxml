@@ -17,6 +17,7 @@
 
   <view class="legend">
     <view class="legend-item"><view class="dot free"></view><text>空闲</text></view>
+    <view class="legend-item"><view class="dot expired"></view><text>已过期</text></view>
     <view class="legend-item"><view class="dot booked"></view><text>已预约</text></view>
     <view class="legend-item"><view class="dot selected"></view><text>已选择</text></view>
   </view>
