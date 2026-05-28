@@ -9,8 +9,9 @@ Component({
   data: {
     name: '',
     phone: '',
-    loading: false,
+    submitting: '' as '' | 'login' | 'register',
     hasUserInfo: false,
+    canIUseNicknameComp: wx.canIUse('input.type.nickname'),
   },
   lifetimes: {
     attached() {
@@ -48,7 +49,7 @@ Component({
         return
       }
 
-      this.setData({ loading: true })
+      this.setData({ submitting: action })
 
       try {
         const res = await callFunction<{ success: boolean; message?: string; user?: UserInfo }>('loginRegister', {
@@ -70,12 +71,12 @@ Component({
         const msg = e.errMsg || e.message || JSON.stringify(e)
         wx.showToast({ title: msg, icon: 'none', duration: 3000 })
       } finally {
-        this.setData({ loading: false })
+        this.setData({ submitting: '' })
       }
     },
 
     onReset() {
-      this.setData({ name: '', phone: '', hasUserInfo: false })
+      this.setData({ name: '', phone: '', hasUserInfo: false, submitting: '' })
       wx.removeStorageSync('userInfo')
     },
 
