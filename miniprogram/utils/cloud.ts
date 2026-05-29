@@ -36,15 +36,15 @@ export async function getBookings(roomId: string, date: string): Promise<Booking
   const res = await db.collection('bookings')
     .where({ roomId, date, status: 'active' })
     .get()
-  return res.data as Booking[]
+  return (res.data as Booking[]).sort((a, b) => a.startSlot - b.startSlot)
 }
 
 export async function getMyBookings(): Promise<Booking[]> {
-  const res = await db.collection('bookings')
-    .where({ status: 'active' })
-    .orderBy('createdAt', 'desc')
-    .get()
-  return res.data as Booking[]
+  const res = await callFunction<{ success: boolean; data?: Booking[]; message?: string }>('getMyBookings', {})
+  if (!res.success) {
+    throw new Error(res.message || '加载预约失败')
+  }
+  return res.data || []
 }
 
 export async function callFunction<T = any>(name: string, data: Record<string, any>): Promise<T> {

@@ -46,11 +46,17 @@
   border-radius: 4px;
 }
 
-.card-status.active {
+.card-status.upcoming {
   background: #e8f5e9;
   color: #2e7d32;
 }
 
+.card-status.ongoing {
+  background: #fff7e6;
+  color: #ad6800;
+}
+
+.card-status.ended,
 .card-status.cancelled {
   background: #f5f5f5;
   color: #999;

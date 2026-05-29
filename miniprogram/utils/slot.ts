@@ -32,6 +32,7 @@ export function formatDateChinese(dateStr: string): string {
 }
 
 export type SlotStatus = 'free' | 'booked' | 'selected' | 'expired'
+export type BookingDisplayStatus = 'upcoming' | 'ongoing' | 'ended' | 'cancelled'
 
 export function getExpiredSlotCount(dateStr: string): number {
   const today = dateToStr(new Date())
@@ -39,10 +40,9 @@ export function getExpiredSlotCount(dateStr: string): number {
   if (dateStr < today) return TOTAL_SLOTS
   const now = new Date()
   const currentMinutes = now.getHours() * 60 + now.getMinutes()
-  const lastBookable = currentMinutes - 30 // 30-min grace period
-  const slotEndMinutes = lastBookable - SLOT_START_HOUR * 60
-  if (slotEndMinutes <= 0) return 0
-  return Math.min(Math.ceil(slotEndMinutes / SLOT_MINUTES), TOTAL_SLOTS)
+  const elapsedMinutes = currentMinutes - SLOT_START_HOUR * 60
+  if (elapsedMinutes <= 0) return 0
+  return Math.min(Math.ceil(elapsedMinutes / SLOT_MINUTES), TOTAL_SLOTS)
 }
 
 export function buildSlotStatus(
@@ -64,4 +64,44 @@ export function buildSlotStatus(
     if (slots[i] === 'free') slots[i] = 'selected'
   }
   return slots
+}
+
+export function getAvailableSlotCount(
+  bookings: { startSlot: number; slotCount: number }[],
+  dateStr: string,
+): number {
+  return buildSlotStatus(
+    bookings,
+    [],
+    TOTAL_SLOTS,
+    getExpiredSlotCount(dateStr),
+  ).filter(status => status === 'free').length
+}
+
+function slotToDate(dateStr: string, slotIndex: number): Date {
+  const [year, month, day] = dateStr.split('-').map(Number)
+  const totalMinutes = SLOT_START_HOUR * 60 + slotIndex * SLOT_MINUTES
+  return new Date(
+    year,
+    month - 1,
+    day,
+    Math.floor(totalMinutes / 60),
+    totalMinutes % 60,
+  )
+}
+
+export function getBookingDisplayStatus(
+  dateStr: string,
+  startSlot: number,
+  slotCount: number,
+  status: string,
+  now: Date = new Date(),
+): BookingDisplayStatus {
+  if (status === 'cancelled') return 'cancelled'
+
+  const startTime = slotToDate(dateStr, startSlot)
+  const endTime = slotToDate(dateStr, startSlot + slotCount)
+  if (now < startTime) return 'upcoming'
+  if (now >= endTime) return 'ended'
+  return 'ongoing'
 }

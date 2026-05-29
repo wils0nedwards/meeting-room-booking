@@ -11,14 +11,14 @@
           <view class="card-topic">{{item.topic}}</view>
           <view class="card-room">{{item.roomName}}</view>
         </view>
-        <view class="card-status {{item.status}}">
-          {{item.status === 'active' ? '进行中' : '已取消'}}
+        <view class="card-status {{item.displayStatus}}">
+          {{item.statusText}}
         </view>
       </view>
       <view class="card-bottom">
         <text class="card-info">{{item.date}}  {{item.timeRange}}</text>
         <view
-          wx:if="{{item.status === 'active'}}"
+          wx:if="{{item.cancellable}}"
           class="cancel-btn"
           data-id="{{item._id}}"
           bindtap="onCancel"

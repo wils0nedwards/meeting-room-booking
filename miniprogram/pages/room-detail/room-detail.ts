@@ -3,6 +3,7 @@ import {
   dateToStr,
   formatDateChinese,
   buildSlotStatus,
+  getBookingDisplayStatus,
   getExpiredSlotCount,
   slotsToTimeRange,
   TOTAL_SLOTS,
@@ -58,14 +59,32 @@ Component({
   methods: {
     async loadBookings() {
       const raw = await getBookings(this.data.roomId, this.data.dateStr)
-      const bookings: BookingItem[] = raw.map(b => ({
-        ...b,
-        userName: b.userName || '未知用户',
-        userPhone: b.userPhone || '',
-        timeRange: slotsToTimeRange(b.startSlot, b.slotCount),
-      }))
+      const bookings: BookingItem[] = raw
+        .filter(b => getBookingDisplayStatus(b.date, b.startSlot, b.slotCount, b.status) !== 'ended')
+        .map(b => ({
+          ...b,
+          userName: b.userName || '未知用户',
+          userPhone: b.userPhone || '',
+          timeRange: slotsToTimeRange(b.startSlot, b.slotCount),
+        }))
       this.setData({ bookings })
       this.refreshSlots()
+    },
+
+    resetDate(newDate: string) {
+      const slotStatus = buildSlotStatus(
+        [],
+        [],
+        TOTAL_SLOTS,
+        getExpiredSlotCount(newDate),
+      )
+      this.setData({
+        dateStr: newDate,
+        dateDisplay: formatDateChinese(newDate),
+        selectedSlots: [],
+        bookings: [],
+        slotStatus,
+      })
     },
 
     refreshSlots() {
@@ -109,7 +128,7 @@ Component({
 
     onDateChange(e: any) {
       const newDate = e.detail.value
-      this.setData({ dateStr: newDate, dateDisplay: formatDateChinese(newDate), selectedSlots: [] })
+      this.resetDate(newDate)
       this.loadBookings()
     },
 
@@ -132,7 +151,7 @@ Component({
       const d = new Date(this.data.dateStr)
       d.setDate(d.getDate() - 1)
       const newDate = dateToStr(d)
-      this.setData({ dateStr: newDate, dateDisplay: formatDateChinese(newDate), selectedSlots: [] })
+      this.resetDate(newDate)
       this.loadBookings()
     },
 
@@ -140,7 +159,7 @@ Component({
       const d = new Date(this.data.dateStr)
       d.setDate(d.getDate() + 1)
       const newDate = dateToStr(d)
-      this.setData({ dateStr: newDate, dateDisplay: formatDateChinese(newDate), selectedSlots: [] })
+      this.resetDate(newDate)
       this.loadBookings()
     },
 

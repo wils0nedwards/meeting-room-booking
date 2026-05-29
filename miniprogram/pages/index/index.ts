@@ -1,5 +1,5 @@
 import { getRooms, getBookings, Room } from '../../utils/cloud'
-import { dateToStr, formatDateChinese, TOTAL_SLOTS } from '../../utils/slot'
+import { dateToStr, formatDateChinese, getAvailableSlotCount } from '../../utils/slot'
 
 Component({
   data: {
@@ -32,8 +32,7 @@ Component({
 
         await Promise.all(allRooms.map(async (room) => {
           const bookings = await getBookings(room._id, this.data.dateStr)
-          const bookedSlots = bookings.reduce((sum, b) => sum + b.slotCount, 0)
-          freeCounts[room._id] = TOTAL_SLOTS - bookedSlots
+          freeCounts[room._id] = getAvailableSlotCount(bookings, this.data.dateStr)
         }))
 
         this.setData({ allRooms, roomFreeCounts: freeCounts, loading: false })

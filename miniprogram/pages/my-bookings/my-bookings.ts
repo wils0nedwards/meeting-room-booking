@@ -1,5 +1,5 @@
 import { getMyBookings, getRooms, callFunction } from '../../utils/cloud'
-import { slotsToTimeRange } from '../../utils/slot'
+import { BookingDisplayStatus, getBookingDisplayStatus, slotsToTimeRange } from '../../utils/slot'
 
 interface BookingWithRoom {
   _id: string
@@ -10,6 +10,16 @@ interface BookingWithRoom {
   topic: string
   timeRange: string
   status: string
+  displayStatus: BookingDisplayStatus
+  statusText: string
+  cancellable: boolean
+}
+
+const statusTextMap: Record<BookingDisplayStatus, string> = {
+  upcoming: '未开始',
+  ongoing: '进行中',
+  ended: '已结束',
+  cancelled: '已取消',
 }
 
 Component({
@@ -35,11 +45,17 @@ Component({
         const roomMap: Record<string, string> = {}
         rooms.forEach(r => { roomMap[r._id] = r.name })
 
-        const list: BookingWithRoom[] = bookings.map(b => ({
-          ...b,
-          roomName: roomMap[b.roomId] || '未知会议室',
-          timeRange: slotsToTimeRange(b.startSlot, b.slotCount),
-        }))
+        const list: BookingWithRoom[] = bookings.map(b => {
+          const displayStatus = getBookingDisplayStatus(b.date, b.startSlot, b.slotCount, b.status)
+          return {
+            ...b,
+            roomName: roomMap[b.roomId] || '未知会议室',
+            timeRange: slotsToTimeRange(b.startSlot, b.slotCount),
+            displayStatus,
+            statusText: statusTextMap[displayStatus],
+            cancellable: b.status === 'active' && displayStatus !== 'ended',
+          }
+        })
         this.setData({ bookings: list, loading: false })
       } catch (e) {
         console.error(e)
