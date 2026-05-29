@@ -1,13 +1,16 @@
 const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
-const db = cloud.database()
+const db = cloud.database({ throwOnNotFound: false })
 const _ = db.command
+const crypto = require('crypto')
 
 const SLOT_START_HOUR = 8
 const SLOT_END_HOUR = 20
 const SLOT_MINUTES = 30
 const TOTAL_SLOTS = ((SLOT_END_HOUR - SLOT_START_HOUR) * 60) / SLOT_MINUTES
 const CHINA_OFFSET_MS = 8 * 60 * 60 * 1000
+const SLOT_LOCK_COLLECTION = 'bookingSlots'
+let slotLockCollectionReady = false
 
 function isValidDateStr(dateStr) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false
@@ -35,6 +38,40 @@ function getExpiredSlotCount(dateStr) {
   return Math.min(Math.ceil(elapsedMinutes / SLOT_MINUTES), TOTAL_SLOTS)
 }
 
+function buildSlotLockId(roomId, date, slot) {
+  const hash = crypto
+    .createHash('sha1')
+    .update(`${roomId}|${date}|${slot}`)
+    .digest('hex')
+  return `slot_${hash}`
+}
+
+function buildBookingId() {
+  return `booking_${Date.now()}_${crypto.randomBytes(8).toString('hex')}`
+}
+
+function isSlotConflictError(error) {
+  const message = `${error && error.code || ''} ${error && error.errCode || ''} ${error && error.message || ''} ${error && error.errMsg || ''}`
+  return error && (
+    /duplicate|already exists|document.*exist|E11000|write conflict|TRANSACTION_CONFLICT|LOCK_CONFLICT/i.test(message)
+  )
+}
+
+async function ensureSlotLockCollection() {
+  if (slotLockCollectionReady || typeof db.createCollection !== 'function') return
+
+  try {
+    await db.createCollection(SLOT_LOCK_COLLECTION)
+  } catch (e) {
+    const message = `${e && e.message || ''} ${e && e.errMsg || ''}`
+    if (!/already exists|collection.*exist|DATABASE_COLLECTION_ALREADY_EXISTS/i.test(message)) {
+      throw e
+    }
+  }
+
+  slotLockCollectionReady = true
+}
+
 exports.main = async (event, context) => {
   const wxContext = cloud.getWXContext()
   const { roomId, date, startSlot, slotCount, topic, userName, userPhone } = event
@@ -56,6 +93,8 @@ exports.main = async (event, context) => {
   }
 
   try {
+    await ensureSlotLockCollection()
+
     const conflicts = await db.collection('bookings')
       .where({
         roomId,
@@ -73,8 +112,29 @@ exports.main = async (event, context) => {
       return { success: false, message: '该时段已被他人预约，请刷新后重试' }
     }
 
-    await db.collection('bookings').add({
-      data: {
+    const bookingId = buildBookingId()
+    const slots = Array.from({ length: slotCount }, (_, index) => startSlot + index)
+
+    await db.runTransaction(async transaction => {
+      const createdAt = new Date()
+
+      for (const slot of slots) {
+        const lockId = buildSlotLockId(roomId, date, slot)
+        await transaction.collection(SLOT_LOCK_COLLECTION).add({
+          data: {
+            _id: lockId,
+            bookingId,
+            roomId,
+            date,
+            slot,
+            _openid: wxContext.OPENID,
+            createdAt,
+          },
+        })
+      }
+
+      const bookingData = {
+        _id: bookingId,
         roomId,
         date,
         startSlot,
@@ -84,13 +144,20 @@ exports.main = async (event, context) => {
         userPhone: userPhone || '',
         _openid: wxContext.OPENID,
         status: 'active',
-        createdAt: new Date(),
-      },
+        createdAt,
+      }
+
+      await transaction.collection('bookings').add({ data: bookingData })
+
+      return { bookingId }
     })
 
-    return { success: true }
+    return { success: true, bookingId }
   } catch (e) {
     console.error('createBooking error:', e)
+    if (isSlotConflictError(e)) {
+      return { success: false, message: '该时段已被他人预约，请刷新后重试' }
+    }
     return { success: false, message: '系统错误，请稍后重试' }
   }
 }
